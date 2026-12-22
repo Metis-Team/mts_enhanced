@@ -46,7 +46,8 @@ missionNamespace setVariable [format [QGVAR(zeus_%1), _owner], _curator];
 _curator setVariable ["Addons", 3, true];
 _curator setVariable ["BIS_fnc_initModules_disableAutoActivation", false];
 
-_curator addCuratorEditableObjects [(allMissionObjects "" - entities [["Logic"], []]), true];
+private _objects = allUnits + allDeadMen + vehicles;
+_curator addCuratorEditableObjects [_objects, true];
 _unit assignCurator _curator;
 
 [QEGVAR(common,hint), [LSTRING(zeusCreated)], _unit] call CBA_fnc_targetEvent;
