@@ -74,7 +74,7 @@ private _suicideDroneAction = [
                 _dialogData params ["_chargeType"];
 
                 {
-                    if (!unitIsUAV _unit || {!isNull objectParent _unit}) then {
+                    if (!unitIsUAV _x || {!isNull objectParent _x}) then {
                         continue;
                     };
 
